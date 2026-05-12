@@ -1,0 +1,170 @@
+/* =========================================================
+   IPL Coaching Simulator – Global Styles
+   ========================================================= */
+
+:root {
+  --clr-bg: #0a0e1a;
+  --clr-surface: #111827;
+  --clr-surface2: #1a2235;
+  --clr-border: rgba(255, 255, 255, 0.07);
+  --clr-primary: #ff6b35;
+  --clr-primary-glow: rgba(255, 107, 53, 0.35);
+  --clr-accent: #ffd700;
+  --clr-accent-glow: rgba(255, 215, 0, 0.25);
+  --clr-blue: #4f8ef7;
+  --clr-green: #22c55e;
+  --clr-red: #ef4444;
+  --clr-purple: #a855f7;
+  --clr-text: #f1f5f9;
+  --clr-text-muted: #94a3b8;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --shadow-glow: 0 0 30px rgba(255, 107, 53, 0.15);
+  --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 16px; scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--clr-bg);
+  color: var(--clr-text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+a { text-decoration: none; color: inherit; }
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+  border: none;
+  outline: none;
+  transition: var(--transition);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--clr-bg); }
+::-webkit-scrollbar-thumb { background: var(--clr-primary); border-radius: 3px; }
+
+/* Animations */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 10px var(--clr-primary-glow); }
+  50% { box-shadow: 0 0 30px var(--clr-primary-glow), 0 0 60px rgba(255,107,53,0.15); }
+}
+
+@keyframes live-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes score-pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Utility */
+.glass {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md);
+}
+
+.card {
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.badge-live {
+  background: rgba(239, 68, 68, 0.15);
+  color: var(--clr-red);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.badge-live::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--clr-red);
+  animation: live-blink 1.2s ease-in-out infinite;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--clr-primary), #e85520);
+  color: white;
+  padding: 0.6rem 1.4rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: var(--transition);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px var(--clr-primary-glow);
+}
+.btn-primary:active { transform: scale(0.97); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--clr-text-muted);
+  padding: 0.6rem 1.2rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--clr-border);
+  font-weight: 500;
+  font-size: 0.85rem;
+}
+.btn-ghost:hover {
+  background: rgba(255,255,255,0.04);
+  color: var(--clr-text);
+  border-color: rgba(255,255,255,0.15);
+}
+
+.animate-slide-up { animation: slide-up 0.4s ease forwards; }
+
+/* Page transitions */
+.page-enter-active, .page-leave-active { transition: opacity 0.3s, transform 0.3s; }
+.page-enter-from { opacity: 0; transform: translateY(12px); }
+.page-leave-to { opacity: 0; transform: translateY(-12px); }
